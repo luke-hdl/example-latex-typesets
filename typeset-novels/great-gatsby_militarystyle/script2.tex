@@ -1,0 +1,21 @@
+\documentclass[paper=8.5in:11in]{scrartcl}
+\usepackage{pdfpages}
+\usepackage{geometry}
+\usepackage{tikz}
+ 
+\newcommand{\half}{\number138}
+\newcommand{\plushalf}[1]{\number\numexpr\half+#1\relax}
+
+% This script can be run on the results of script1.tex to impose them for printing on letter paper.
+% Set "half" here to whatever half the total page count of script1.tex's results is. 
+
+\begin{document}
+	
+	\foreach \i in {1,...,\half}{
+		\includepdfmerge[nup=2x1, noautoscale=true]{
+			script1.pdf, \i,
+			script1.pdf, \plushalf{\i}
+		}
+	}
+\end{document}
+
